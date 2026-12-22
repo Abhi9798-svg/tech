@@ -1,69 +1,98 @@
-import Image from "next/image";
+import EventLineup from "./events/EventLineup";
+import { events } from "./events/data";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main>
+      <section className="hero" id="home">
+        <div className="hero-image" aria-hidden="true" />
+        <div className="hero-shade" aria-hidden="true" />
+
+        <div className="hero-content">
+          <div className="eyebrow">
+            <span className="status-dot" />
+            Department of Computer Science &amp; Engineering
+          </div>
+          <h1>
+            <span>TECH</span>
+            <span>
+              SAMPRATHI<span className="title-period">.</span>
+            </span>
+            <span className="edition">2K27</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="hero-subtitle">
+            Ideas meet the
+            <br />
+            energy of tomorrow.
           </p>
+          <p className="hero-description">
+            A celebration of curiosity, creativity, and code at Nalla Narasimha
+            Reddy Education Society&apos;s Group of Institutions.
+          </p>
+          <div className="hero-actions">
+            <a className="button button-primary" href="#events">
+              Discover the events <span aria-hidden="true">↗</span>
+            </a>
+            <a className="text-link" href="#about">
+              Get to know us <span aria-hidden="true">↓</span>
+            </a>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="hero-footer" aria-hidden="true">
+          <span>NNRG · INTEGRATED CAMPUS</span>
+          <span className="hero-footer-line" />
+          <span>01 — {String(events.length).padStart(2, "0")}</span>
         </div>
-      </main>
-    </div>
+        <a className="scroll-cue" href="#about" aria-label="Scroll to about the fest">
+          <span />
+        </a>
+      </section>
+
+      <section className="intro-section" id="about">
+        <div className="section-kicker">
+          <span>01</span> THE GATHERING
+        </div>
+        <div className="intro-copy">
+          <h2>
+            Built for the
+            <br />
+            <span>curious minds.</span>
+          </h2>
+          <div className="intro-details">
+            <p>
+              Tech Samprathi brings together the makers, thinkers, and
+              problem-solvers of tomorrow for a day of ideas in motion.
+            </p>
+            <p>
+              Find your people, try something new, and make your mark at the
+              Department of Computer Science &amp; Engineering.
+            </p>
+            <a className="inline-link" href="#events">
+              Find your event <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+        <div className="intro-note">
+          <span className="note-star">✳</span>
+          <span>One campus. Many ways to create.</span>
+        </div>
+      </section>
+
+      <EventLineup events={events} />
+
+      <footer className="site-footer">
+        <a className="brand" href="#home" aria-label="NNRG Tech Samprathi home">
+          <span className="brand-wordmark">NNRG</span>
+          <span className="brand-name">
+            TECH SAMPRATHI <span>· CSE</span>
+          </span>
+        </a>
+        <p>Made for what&apos;s next.</p>
+        <a href="#home">
+          Back to top <span aria-hidden="true">↑</span>
+        </a>
+      </footer>
+    </main>
   );
 }
